@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+
+# Local exports and diagnostics
+inspection-output/
+exports/
+exported-data/
+*.log
+*.crx
+*.zip
+
+# Local credentials and environment files
+.env
+.env.*
+*.pem
+*.key

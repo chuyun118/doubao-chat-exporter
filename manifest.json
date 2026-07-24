@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "灵感记录器",
+  "version": "2.1.0",
+  "description": "随时随地记录灵感，存为本地 Markdown 文件，构建你的第二大脑",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "记录灵感 (⌘+Shift+I)"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.doubao.com/*"],
+      "js": [
+        "export-v2-model.js",
+        "export-v2-journal-client.js",
+        "readable-journal-core.js",
+        "segment-turn-core.js",
+        "segment-boundary-core.js",
+        "segment-capture-policy.js",
+        "structured-calibrator.js",
+        "reconciliation-core-v2.js",
+        "export-v2-validator.js",
+        "capture-state-machine.js",
+        "chat-export-core.js",
+        "virtual-list-probe.js",
+        "coordinate-rebase-recovery-model.js",
+        "coordinate-rebase-recovery-probe.js",
+        "doubao-adapter.js",
+        "capture-trace-core.js",
+        "checkpoint-seek-model.js",
+        "content-v2.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+I",
+        "mac": "Command+Shift+I"
+      },
+      "description": "打开灵感记录器"
+    },
+    "save-quick-note": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+J",
+        "mac": "Command+Shift+J"
+      },
+      "description": "快速保存灵感"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灵感记录器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="logo">✨ 灵感记录 <small id="versionLabel"></small></span>
+      <button id="historyBtn" class="icon-btn" title="历史记录">📋</button>
+    </div>
+
+    <div id="mainView">
+      <textarea id="inspirationText" placeholder="想到了什么？写下来..." autofocus></textarea>
+
+      <div class="options-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="attachPage" checked>
+          <span>附带当前页面</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="attachSelection">
+          <span>附带选中文本</span>
+        </label>
+      </div>
+
+      <div class="tags-row">
+        <input type="text" id="tagsInput" placeholder="标签，逗号分隔（可选）">
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn-primary">保存灵感 ⏎</button>
+        <button id="exportChatBtn" class="btn-secondary">导出 AI 对话</button>
+      </div>
+
+    </div>
+
+    <div id="historyView" style="display:none;">
+      <div class="history-header">
+        <button id="backBtn" class="icon-btn">← 返回</button>
+        <span>历史灵感</span>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+
+    <div id="exportView" style="display:none;">
+      <div class="history-header">
+        <button id="exportBackBtn" class="icon-btn">← 返回</button>
+        <span>导出 AI 对话</span>
+      </div>
+      <div class="export-content">
+        <p class="hint">2.0 会先把原始证据保存到本机，再离线整理和校验。只有完整性通过才生成 Markdown。</p>
+        <input type="text" id="chatTitle" placeholder="对话标题（可选）" class="text-input">
+        <input type="number" id="baselineUserCount" min="0" step="1" placeholder="最低用户消息数（长对话验收可填 600）" class="text-input">
+        <div class="export-actions">
+          <button id="doExportBtn" class="btn-primary">导出到本地</button>
+          <button id="journalBtn" class="btn-secondary">查看导出日志</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="journalView" style="display:none;">
+      <div class="history-header">
+        <button id="journalBackBtn" class="icon-btn">← 返回</button>
+        <span>2.0 导出日志</span>
+      </div>
+      <p class="hint">日志保存在本机 IndexedDB，成功导出后也不会自动删除。</p>
+      <div id="journalList" class="journal-list"></div>
+      <button id="deleteAllJournalsBtn" class="danger-button">删除全部日志</button>
+    </div>
+    <div id="statusMsg" class="status-msg"></div>
+  </div>
+  <script src="export-bootstrap.js"></script>
+  <script src="export-v2-journal-client.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
